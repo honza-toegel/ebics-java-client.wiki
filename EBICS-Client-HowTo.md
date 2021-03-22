@@ -16,15 +16,15 @@
 
       mvn install
 
-      mvn exec:java  -Dexec.mainClass=org.kopi.ebics.client.EbicsClient -Dexec.args="--help"
+      mvn exec:java  -Dexec.mainClass=org.ebics.client.client.EbicsClient -Dexec.args="--help"
 
 ## Initialization of EBICS connection
 ### Send keys to your bank
 Once you configured `ebics.txt` you can create the user and send the `INI` and `HIA` request.
 
-      mvn exec:java  -Dexec.mainClass=org.kopi.ebics.client.EbicsClient -Dexec.args="--create"
+      mvn exec:java  -Dexec.mainClass=org.ebics.client.client.EbicsClient -Dexec.args="--create"
 
-      mvn exec:java  -Dexec.mainClass=org.kopi.ebics.client.EbicsClient -Dexec.args="--ini --hia"
+      mvn exec:java  -Dexec.mainClass=org.ebics.client.client.EbicsClient -Dexec.args="--ini --hia"
 
 - For production ready EBICS connections you need to print the generated initialization letters, they are generated in text format, you can convert them to PDF if you prefer:
   - The letter are in `./client/users/<userId>/letters/`
@@ -41,7 +41,7 @@ Once you configured `ebics.txt` you can create the user and send the `INI` and `
 ### Downloading bank keys
 After this you can send the `HPB` request to fetch the bank parameters.
 
-    mvn exec:java  -Dexec.mainClass=org.kopi.ebics.client.EbicsClient -Dexec.args="--hpb"
+    mvn exec:java  -Dexec.mainClass=org.ebics.client.client.EbicsClient -Dexec.args="--hpb"
 
 Then you need to compare the if the bank encryption keys from the `HPB` request match
 - with the keys you see in your documents (for production connection)
@@ -50,17 +50,17 @@ Then you need to compare the if the bank encryption keys from the `HPB` request 
 ## Usage 
 Now the client is ready to use, you can fetch the account data with a `STA` request
 
-    mvn exec:java  -Dexec.mainClass=org.kopi.ebics.client.EbicsClient -Dexec.args="--sta -o sta.txt"
+    mvn exec:java  -Dexec.mainClass=org.ebics.client.client.EbicsClient -Dexec.args="--sta -o sta.txt"
 
 or upload a payment:
 you need to create input payment file first, eg xe2.xml
  
-    mvn exec:java  -Dexec.mainClass=org.kopi.ebics.client.EbicsClient -Dexec.args="--xe2 -i xe2.xml"
+    mvn exec:java  -Dexec.mainClass=org.ebics.client.client.EbicsClient -Dexec.args="--xe2 -i xe2.xml"
 
 
 You can always use java -cp instead of mvn:
 
-    java -cp target/ebics-1.1-SNAPSHOT.jar:target/lib/* EbicsClient --xe2 -i xe2.xml
+    java -cp target/ebics-1.1-SNAPSHOT.jar:target/lib/* org.ebics.client.client.EbicsClient --xe2 -i xe2.xml
 
 ## SOCKS
 
