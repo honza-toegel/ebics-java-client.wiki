@@ -47,6 +47,12 @@ Now the client is ready to use, you can fetch the account data with a `STA` requ
 
     mvn exec:java  -Dexec.mainClass=org.kopi.ebics.client.EbicsClient -Dexec.args="--sta -o sta.txt"
 
+or upload a payment:
+you need to create input payment file first, eg xe2.xml
+ 
+    mvn exec:java  -Dexec.mainClass=org.kopi.ebics.client.EbicsClient -Dexec.args="--xe2 -i xe2.xml"
+
+
 ## SOCKS
 
 If your bank allows requests only from a specific IP address (eg your server machine), it is convenient to use a SOCKS proxy so that you can send requests from your local machine during initialization / testing.
