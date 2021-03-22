@@ -59,8 +59,13 @@ you need to create input payment file first, eg xe2.xml
 
 
 You can always use java -cp instead of mvn:
+for mac/linux:
 
     java -cp target/ebics-1.1-SNAPSHOT.jar:target/lib/* org.ebics.client.client.EbicsClient --xe2 -i xe2.xml
+
+for windows:
+
+    java -cp target/ebics-1.1-SNAPSHOT.jar;target/lib/* org.ebics.client.client.EbicsClient --xe2 -i xe2.xml
 
 ## SOCKS
 
