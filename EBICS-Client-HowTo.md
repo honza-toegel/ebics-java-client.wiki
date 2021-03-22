@@ -52,7 +52,7 @@ Now the client is ready to use, you can fetch the account data with a `STA` requ
 
     mvn exec:java  -Dexec.mainClass=org.ebics.client.client.EbicsClient -Dexec.args="--sta -o sta.txt"
 
-or upload a payment:
+or upload a payment with `XE2` request:
 you need to create input payment file first, eg xe2.xml
  
     mvn exec:java  -Dexec.mainClass=org.ebics.client.client.EbicsClient -Dexec.args="--xe2 -i xe2.xml"
