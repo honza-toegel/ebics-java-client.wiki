@@ -18,7 +18,8 @@
 
       mvn exec:java  -Dexec.mainClass=org.kopi.ebics.client.EbicsClient -Dexec.args="--help"
 
-## Usage
+## Initialization of EBICS connection
+### Send keys to your bank
 Once you configured `ebics.txt` you can create the user and send the `INI` and `HIA` request.
 
       mvn exec:java  -Dexec.mainClass=org.kopi.ebics.client.EbicsClient -Dexec.args="--create"
@@ -32,9 +33,12 @@ Once you configured `ebics.txt` you can create the user and send the `INI` and `
     - recode utf-8..latin1 < E002Letter.txt | enscript  --output=-  | ps2pdf - > E002Letter.pdf
     - recode utf-8..latin1 < X002Letter.txt | enscript  --output=-  | ps2pdf - > X002Letter.pdf
 
-  - Print them and send them to your bank. They will then compare the letters with the INI and HIA request you sent and activate your account.
-- In case of ISO 20022 test platform login to your account and release the EBICS user ("EBICS Teilnehmer freischalten")
+  - Print them and send them to your bank
+### Activation of EBICS user
+- For production ready EBICS connection the bank then compare the letters with the INI and HIA request you sent and activate your EBICS user.
+- In case of ISO 20022 test platform login to your account and release the EBICS user yourself ("EBICS Teilnehmer freischalten")
 
+### Downloading bank keys
 After this you can send the `HPB` request to fetch the bank parameters.
 
     mvn exec:java  -Dexec.mainClass=org.kopi.ebics.client.EbicsClient -Dexec.args="--hpb"
@@ -43,6 +47,7 @@ Then you need to compare the if the bank encryption keys from the `HPB` request 
 - with the keys you see in your documents (for production connection)
 - with the keys you see in your ISO 20022 test platform EBICS details page (for testing only)
 
+## Usage 
 Now the client is ready to use, you can fetch the account data with a `STA` request
 
     mvn exec:java  -Dexec.mainClass=org.kopi.ebics.client.EbicsClient -Dexec.args="--sta -o sta.txt"
@@ -52,6 +57,10 @@ you need to create input payment file first, eg xe2.xml
  
     mvn exec:java  -Dexec.mainClass=org.kopi.ebics.client.EbicsClient -Dexec.args="--xe2 -i xe2.xml"
 
+
+You can always use java -cp instead of mvn:
+
+    java -cp target/ebics-1.1-SNAPSHOT.jar:target/lib/* EbicsClient --xe2 -i xe2.xml
 
 ## SOCKS
 
