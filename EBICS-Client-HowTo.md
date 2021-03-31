@@ -52,12 +52,12 @@ Now the client is ready to use, you can fetch the account data with a `STA` requ
 
     mvn exec:java  -Dexec.mainClass=org.ebics.client.client.EbicsClient -Dexec.args="--sta -o sta.txt"
 
-or upload a payment with `XE2` request:
-you need to create input payment file first, eg [pain.001.xml] (https://www.six-group.com/dam/download/banking-services/interbank-clearing/de/standardization/iso/swiss-recommendations/archives/implementation-guidelines-ct/implementation-guidelines-ct-examples.zip)
+or upload the Pain.001 payment file with ordertype `XE2`:
+you need to create input payment file first, eg [pain.001.xml](https://www.six-group.com/dam/download/banking-services/interbank-clearing/de/standardization/iso/swiss-recommendations/archives/implementation-guidelines-ct/implementation-guidelines-ct-examples.zip)
  
     mvn exec:java  -Dexec.mainClass=org.ebics.client.client.EbicsClient -Dexec.args="--xe2 -i pain.001.xml"
 
-or upload a payment with BTF ordertype
+or upload the Pain.001 payment file with `BTF` (EBICS 3.0 Business Transaction Format):
 
     mvn exec:java  -Dexec.mainClass=org.ebics.client.client.EbicsClient -Dexec.args="--btf MCT::CH::pain.001::03:xml -i pain.001.xml"
 
