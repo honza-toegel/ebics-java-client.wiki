@@ -16,17 +16,20 @@
 
       mvn install
 
-      mvn exec:java  -Dexec.mainClass=org.ebics.client.client.EbicsClient -Dexec.args="--help"
+      cd ebics-console-app
+      bin/ebics-client-h003 --help
+      bin/ebics-client-h004 --help
+      bin/ebics-client-h005 --help
 
 ## Initialization of EBICS connection
 ### Send keys to your bank
 Once you configured `ebics.txt` you can create the user and send the `INI` and `HIA` request.
 
-      mvn exec:java  -Dexec.mainClass=org.ebics.client.client.EbicsClient -Dexec.args="--create"
+      bin/ebics-client.sh --create
 
-      mvn exec:java  -Dexec.mainClass=org.ebics.client.client.EbicsClient -Dexec.args="-at INI"
+      bin/ebics-client-h00X.sh -at INI
 
-      mvn exec:java  -Dexec.mainClass=org.ebics.client.client.EbicsClient -Dexec.args="-at HIA"
+      bin/ebics-client-h00X.sh -at HIA
 
 - For production ready EBICS connections you need to print the generated initialization letters, they are generated in text format, you can convert them to PDF if you prefer:
   - The letter are in `./client/users/<userId>/letters/`
@@ -43,7 +46,7 @@ Once you configured `ebics.txt` you can create the user and send the `INI` and `
 ### Downloading bank keys
 After this you can send the `HPB` request to fetch the bank parameters.
 
-    mvn exec:java  -Dexec.mainClass=org.ebics.client.client.EbicsClient -Dexec.args="-at HPB"
+    bin/ebics-client-h00X.sh -at HPB
 
 Then you need to compare the if the bank encryption keys from the `HPB` request match
 - with the keys you see in your documents (for production connection)
@@ -52,31 +55,21 @@ Then you need to compare the if the bank encryption keys from the `HPB` request 
 ## Usage (EBICS 2.4/2.5)
 Now the client is ready to use, you can fetch the account statement data with a `STA` request
 
-    mvn exec:java  -Dexec.mainClass=org.ebics.client.client.EbicsClient -Dexec.args="-ot STA -o sta.txt"
+    bin/ebics-client-h004.sh -ot STA -o sta.txt
 
 or upload the Pain.001 payment file with order type `XE2`:
 you need to create input payment file first, eg [pain.001.xml](https://www.six-group.com/dam/download/banking-services/interbank-clearing/de/standardization/iso/swiss-recommendations/archives/implementation-guidelines-ct/implementation-guidelines-ct-examples.zip)
  
-    mvn exec:java  -Dexec.mainClass=org.ebics.client.client.EbicsClient -Dexec.args="-ot XE2 -i pain.001.xml"
+    bin/ebics-client-h004.sh -ot XE2 -i pain.001.xml
 
 ## Usage (EBICS 3.0)
 Now the client is ready to use, you can fetch the account statement data with a `BTF` (Business Transaction Format):
 
-    mvn exec:java  -Dexec.mainClass=org.ebics.client.client.EbicsClient -Dexec.args="--btf MCT::CH::mt940::: -o sta.txt"
+    bin/ebics-client-h005.sh --btf MCT::CH::mt940::: -o sta.txt
 
 or upload the Pain.001 payment file with `BTF` (Business Transaction Format):
 
-    mvn exec:java  -Dexec.mainClass=org.ebics.client.client.EbicsClient -Dexec.args="--btf MCT::CH::pain.001::03:xml -i pain.001.xml"
-
-
-You can always use java -cp instead of mvn:
-for mac/linux:
-
-    java -cp target/ebics-console-app-1.2-SNAPSHOT.jar:target/lib/* org.ebics.client.client.EbicsClient --xe2 -i xe2.xml
-
-for windows:
-
-    java -cp target/ebics-console-app-1.2-SNAPSHOT.jar;target/lib/* org.ebics.client.client.EbicsClient --xe2 -i xe2.xml
+    bin/ebics-client-h005.sh --btf MCT::CH::pain.001::03:xml -i pain.001.xml
 
 ## SOCKS
 
@@ -84,7 +77,7 @@ If your bank allows requests only from a specific IP address (eg your server mac
 
     ssh -D localhost:55555  user@yourserver
 
-    mvn exec:java  -DsocksProxyHost=localhost -DsocksProxyPort=55555   .... 
+    bin/ebics-client-h00X.sh  -DsocksProxyHost=localhost -DsocksProxyPort=55555   .... 
 
 
 
