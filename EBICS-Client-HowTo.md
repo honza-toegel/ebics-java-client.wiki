@@ -17,9 +17,10 @@
       mvn install
 
       cd ebics-console-app
-      bin/ebics-client-h003 --help
-      bin/ebics-client-h004 --help
-      bin/ebics-client-h005 --help
+      bin/ebics-client.sh --help
+      bin/ebics-client-h003.sh --help
+      bin/ebics-client-h004.sh --help
+      bin/ebics-client-h005.sh --help
 
 ## Initialization of EBICS connection
 ### Send keys to your bank
