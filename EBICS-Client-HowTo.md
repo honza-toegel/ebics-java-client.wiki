@@ -16,6 +16,8 @@
 
       mvn install
 
+## Display commands help
+
       cd ebics-console-app
       bin/ebics-client.sh --help
       bin/ebics-client-h003.sh --help
