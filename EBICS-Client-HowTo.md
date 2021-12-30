@@ -1,8 +1,23 @@
+## Web Application Setup:
+- Compilation
+  1. mvn install
+- Security configuration
+  1. Currently support the application HTTP Basic credential hardcoded in application itself, which is suitable for testing purposes only.
+     For the production ussage must be stronger authentication mechanismus implemented
+- Configuration
+  1. Create local directory for config files
+  2. Put there config.properties
+  3. Put there logback.xml
+  4. Set system/env property EWC_CONFIG_HOME 
+- Start web application (standalone)
+  1.  java -jar ebics-rest-api/target/ebics-rest-api-1.5.1.war
+      http://localhost:8080/EbicsWebClient/
+
 ## Setup:
 - For production ready EBICS connections:
   1. Contact your bank to request EBICS access and sign the needed documents.
-  2. They might ask for an IP address and only allow requests from this address.
-  3. They usually provide you with:
+  2. Your bank might ask for your IP address (in order allow requests from this IP address).
+  3. Your bank usually provide you with:
      - EBICS bank parameters (URL, HOSTID, list of order types)
        - eg [EBICS parameters for Zürcher Kantonalbank ](https://www.zkb.ch/media/dok/efinance/ebics-verbindungsparameter.pdf) (in German) 
      - They create for you EBICS customer id and EBICS user id.
