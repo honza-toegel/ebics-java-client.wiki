@@ -27,8 +27,7 @@ Copy the created war file `java -jar ebics-rest-api/target/ebics-rest-api-x.y.z.
 
     cp ebics-rest-api/target/ebics-rest-api-x.y.z.war .../apache-tomcat-version/webapps/EbicsWebClient.war 
 
-will result in:
-http(s)://localhost/EbicsWebClient/
+will result in: `http(s)://localhost/EbicsWebClient/`
 
 ## Security considerations
 ### Credentials
