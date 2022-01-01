@@ -32,10 +32,10 @@ http(s)://localhost/EbicsWebClient/
 
 ## Security considerations
 ### Credentials
-Currently web application support HTTP basic authentication with hardcoded credentials, see `SecurityConfiguration.configureGlobal`. If you wish to use spring boot starter, ensure use of suitable [UserDetailsService](https://www.baeldung.com/spring-security-authentication-with-a-database) which fits your security requirements.
+Currently, web application support HTTP basic authentication with hardcoded credentials, see `SecurityConfiguration.configureGlobal`. If you wish to use spring boot starter, ensure use of suitable [UserDetailsService](https://www.baeldung.com/spring-security-authentication-with-a-database) which fits your security requirements.
 
 | User name  | Password |  Role |
-| ------------- | ------------- | ------------- |
+| --- | --- | --- |
 | admin  | pass  | ADMIN (USER, GUEST)  |
 | user  | pass  | USER (GUEST) |
 | guest  | pass  | GUEST |
@@ -52,7 +52,7 @@ In order to connect to your bank you will need EBICS some parameters.
   3. Your bank provide you with:
      - List of supported EBICS versions
      - EBICS bank parameters (`URL`, `HOSTID`, list of EBICS order types)
-       - eg [EBICS parameters for Zürcher Kantonalbank ](https://www.zkb.ch/media/dok/efinance/ebics-verbindungsparameter.pdf) (in German) 
+       - eg [EBICS parameters for Zürcher Kantonalbank](https://www.zkb.ch/media/dok/efinance/ebics-verbindungsparameter.pdf) (in German) 
      - They create for you `EBICS partner id` and `EBICS user id`.
 
 ## For testing purposes only 
@@ -88,6 +88,7 @@ The login page should appear, enter credentials (by default admin/pass)
 
 1. For the created bank connection above, click 'Initialise'
 2. Complete the steps of initialisation wizard
+[[images/initialisation.png]]
 
 ## Use the Bank connection
 ### Uploading files
