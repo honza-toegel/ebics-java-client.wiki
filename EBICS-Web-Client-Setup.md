@@ -1,19 +1,51 @@
 TO-BE-UPDATED...
+# Web Application Installation
+## Compilation
 
-## Web Application Setup:
-- Compilation
-  1. mvn install
-- Security configuration
-  1. Currently support the application HTTP Basic credential hardcoded in application itself, which is suitable for testing purposes only.
-     For the production ussage must be stronger authentication mechanismus implemented
-- Configuration
-  1. Create local directory for config files
-  2. Put there config.properties
-  3. Put there logback.xml
-  4. Set system/env property EWC_CONFIG_HOME 
-- Start web application (standalone)
-  1.  java -jar ebics-rest-api/target/ebics-rest-api-1.5.1.war
-      http://localhost:8080/EbicsWebClient/
+    mvn install
+
+## Configuration
+  1. Create local config directory for configuration files
+  2. Export system/env variable EWC_CONFIG_HOME which is pointing to this directory
+`export EWC_CONFIG_HOME=/path/to/ewc/configuration`
+  3. Create config.properties in the config
+  4. Create logback.xml in the config 
+
+# Start web application 
+
+The spring boot application can be executed standalone (using provided tomcat), or in any container.
+
+## Start as standalone spring boot 
+
+    java -jar ebics-rest-api/target/ebics-rest-api-x.y.z.war
+
+you should see as last line in console:
+
+ INFO  [main] org.springframework.boot.StartupInfoLogger: Started EbicsRestApiApplicationKt in 11.38 seconds (JVM running for 12.251)
+
+## Start under Apache Tomcat
+Copy the created war file `java -jar ebics-rest-api/target/ebics-rest-api-x.y.z.war` under your /apache-tomcat-version/webapps/ directory. The destination filename is determining the URL. So for example:
+
+cp ebics-rest-api/target/ebics-rest-api-x.y.z.war .../apache-tomcat-version/webapps/EbicsWebClient.war 
+
+will result in:
+http://localhost:8080/EbicsWebClient/
+
+## Security considerations
+Currently web application support HTTP basic authentication with hardcoded credentials, see `SecurityConfiguration.configureGlobal`. If you wish to use spring boot starter, ensure use of suitable [UserDetailsService](https://www.baeldung.com/spring-security-authentication-with-a-database) which fits your security requirements.
+
+| User name  | Password |  Role |
+| ------------- | ------------- | ------------- |
+| admin  | pass  | ADMIN (USER, GUEST)  |
+| user  | pass  | USER (GUEST) |
+| guest  | pass  | GUEST |
+
+## Connect using EBICS to your bank
+
+When open in browser: 
+http://localhost:8080/EbicsWebClient/
+
+if you use the default security configuration, login user: `admin` password: `pass`
 
 ## Setup:
 - For production ready EBICS connections:
