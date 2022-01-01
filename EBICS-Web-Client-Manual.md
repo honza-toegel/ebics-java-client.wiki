@@ -1,4 +1,3 @@
-TO-BE-UPDATED...
 # Web Application Installation
 ## Compilation
 
