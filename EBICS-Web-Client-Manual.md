@@ -99,9 +99,13 @@ The login page should appear, enter credentials (by default admin/pass)
 4. Drag&Drop or open the prepared file 
 5. Upload
 
+[[images/upload.png]]
+
 ### Downloading files
 1. Go to 'Download'
 2. Select initialised bank connection from previous steps
 3. Select the desired order type (they are automatically loaded from your bank)
 5. Download
+
+[[images/download.png]]
 
