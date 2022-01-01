@@ -7,8 +7,8 @@
   1. Create local config directory for configuration files
   2. Export system/env variable EWC_CONFIG_HOME which is pointing to this directory
 `export EWC_CONFIG_HOME=/path/to/ewc/configuration`
-  3. Create config.properties in the config
-  4. Create logback.xml in the config 
+  3. Create config.properties in the config, see [example](config/config.properties)
+  4. Create logback.xml in the config, see [example](config/logback.xml) 
 
 # Start web application 
 
