@@ -25,6 +25,7 @@ Open the web app from you browser, depending on configuration
 [https://localhost/EbicsWebClient/](https://localhost/EbicsWebClient/)
 
 The login page should appear, enter credentials (by default admin/pass)
+If the login page doesn't appear, etc.. check the [[Installation Manual|Installation-Manual]]
 
 ## Register the Bank
 
