@@ -1,5 +1,3 @@
-
-
 # Getting EBICS connection params
 In order to connect to your bank you will need EBICS some parameters.
 
